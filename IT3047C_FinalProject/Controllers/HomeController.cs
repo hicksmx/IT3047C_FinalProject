@@ -1,32 +1,25 @@
 using IT3047C_FinalProject.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace IT3047C_FinalProject.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
+        // The context is registered in Program.cs and injected here (D.I.)
+        private readonly GameReviewContext _context;
+        public HomeController(GameReviewContext ctx) => _context = ctx;
 
         public IActionResult Index()
         {
+            ViewBag.GameCount = _context.Games.Count();
+            ViewBag.ReviewCount = _context.Reviews.Count();
             return View();
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+        public IActionResult About() => View();
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        public IActionResult AboutMe() => View();
+
+        public IActionResult Error() => View();
     }
 }

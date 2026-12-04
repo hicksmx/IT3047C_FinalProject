@@ -1,0 +1,19 @@
+@model GameFormViewModel
+@{
+    ViewData["Title"] = "Add a Game";
+}
+
+<h1 class="mt-3">Add a game</h1>
+<p>Can't find the game you want to review? Add it here, then you'll go straight to the review form.</p>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="Create" method="post">
+    <partial name="_GameFields" model="Model" />
+    <button type="submit" class="btn btn-dark mr-2">Add game</button>
+    <a asp-action="Index" class="btn btn-dark">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

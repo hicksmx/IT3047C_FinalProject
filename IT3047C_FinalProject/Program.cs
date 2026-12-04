@@ -1,15 +1,30 @@
+using IT3047C_FinalProject.Models;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// MVC
+// (Nullable reference types are on, so turn off the automatic "[Required]" they would add
+// to every non-nullable property of a model. Required fields are marked explicitly instead.)
+builder.Services.AddControllersWithViews(options =>
+{
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+});
+
+// Register the DbContext with the DI container. The connection string comes from
+// appsettings.json, and the context is then injected into the controllers.
+builder.Services.AddDbContext<GameReviewContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("GameReviewContext")));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -17,8 +32,6 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
-app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",

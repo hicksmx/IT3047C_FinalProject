@@ -1,0 +1,35 @@
+@model Game
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1 class="mt-3">@Model.Title</h1>
+<p>
+    <strong>Released:</strong> @Model.ReleaseDate.ToShortDateString()<br />
+    <strong>Platforms:</strong> @string.Join(", ", Model.GamePlatforms.Select(gp => gp.Platform.PlatformName).OrderBy(n => n))<br />
+    <strong>Genres:</strong> @string.Join(", ", Model.GameGenres.Select(gg => gg.Genre.GenreName).OrderBy(n => n))<br />
+    <strong>Average score:</strong>
+    @(Model.Reviews.Any() ? Model.Reviews.Average(r => r.Score).ToString("0.0") + " / 10" : "no reviews yet")
+</p>
+
+<a asp-controller="Reviews" asp-action="Create" asp-route-gameId="@Model.GameId" class="btn btn-dark mr-2">Add review</a>
+<a asp-action="Edit" asp-route-id="@Model.GameId" class="btn btn-dark mr-2">Edit game</a>
+<a asp-action="Index" class="btn btn-dark">Back to games</a>
+
+<h2 class="h4 mt-4">Reviews</h2>
+@foreach (Review review in Model.Reviews.OrderByDescending(r => r.CreatedAtUtc).ThenByDescending(r => r.ReviewId))
+{
+    <div class="card mb-2">
+        <div class="card-body">
+            <h5 class="card-title">@review.Score / 10</h5>
+            <h6 class="card-subtitle mb-2 text-muted">
+                @review.Username, played on @review.PlatformPlayed, @review.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm") UTC
+            </h6>
+            <p class="card-text review-text">@review.ReviewText</p>
+        </div>
+    </div>
+}
+@if (!Model.Reviews.Any())
+{
+    <p>No reviews yet.</p>
+}

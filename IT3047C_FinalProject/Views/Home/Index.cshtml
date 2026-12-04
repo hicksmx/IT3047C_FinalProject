@@ -1,8 +1,17 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1 class="display-4 mt-4">Game Reviews</h1>
+<p class="lead">
+    Pick a game, say how it played, and give it a score from 1 to 10. No account needed, just a username.
+    If a game isn't listed yet, add it and then review it.
+</p>
+
+<p>
+    The site has <strong>@ViewBag.GameCount</strong> games and <strong>@ViewBag.ReviewCount</strong> reviews so far.
+</p>
+
+<a class="btn btn-dark mr-2" asp-controller="Games" asp-action="Index">Browse games</a>
+<a class="btn btn-dark mr-2" asp-controller="Reviews" asp-action="Index">Read reviews</a>
+<a class="btn btn-dark" asp-controller="Games" asp-action="Create">Add a game</a>

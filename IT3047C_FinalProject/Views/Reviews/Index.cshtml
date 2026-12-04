@@ -1,0 +1,28 @@
+@model List<Review>
+@{
+    ViewData["Title"] = "Reviews";
+}
+
+<h1 class="mt-3">All reviews</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Game</th><th>Reviewer</th><th>Score</th><th>Platform</th><th>Review</th><th>Posted (UTC)</th></tr>
+    </thead>
+    <tbody>
+        @foreach (Review review in Model)
+        {
+            <tr>
+                <td><a asp-controller="Games" asp-action="Details" asp-route-id="@review.GameId">@review.Game.Title</a></td>
+                <td>@review.Username</td>
+                <td>@review.Score</td>
+                <td>@review.PlatformPlayed</td>
+                <td class="review-text">@review.ReviewText</td>
+                <td>@review.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr><td colspan="6">@Model.Count reviews</td></tr>
+    </tfoot>
+</table>

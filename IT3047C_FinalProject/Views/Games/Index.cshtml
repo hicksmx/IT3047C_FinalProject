@@ -1,0 +1,30 @@
+@model List<Game>
+@{
+    ViewData["Title"] = "Games";
+}
+
+<h1 class="mt-3">Games</h1>
+<a asp-action="Create" class="btn btn-dark mb-2">Add a game</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Title</th><th>Released</th><th>Platforms</th><th>Genres</th><th>Reviews</th><th>Avg score</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (Game game in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@game.GameId">@game.Title</a></td>
+                <td>@game.ReleaseDate.ToShortDateString()</td>
+                <td>@string.Join(", ", game.GamePlatforms.Select(gp => gp.Platform.PlatformName).OrderBy(n => n))</td>
+                <td>@string.Join(", ", game.GameGenres.Select(gg => gg.Genre.GenreName).OrderBy(n => n))</td>
+                <td>@game.Reviews.Count</td>
+                <td>@(game.Reviews.Any() ? game.Reviews.Average(r => r.Score).ToString("0.0") : "-")</td>
+                <td><a asp-controller="Reviews" asp-action="Create" asp-route-gameId="@game.GameId" class="btn btn-dark btn-sm">Review</a></td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr><td colspan="7">@Model.Count games</td></tr>
+    </tfoot>
+</table>
